@@ -378,6 +378,13 @@ it('ignores null and undefined on objects', () => {
 	expect(stringify(testObj)).toBe('c = 1\n')
 })
 
+it('ignores null and undefined properties in inline tables', () => {
+	for (let missing of [null, void 0]) {
+		let mixed = [1, { first: missing, a: 2, middle: missing, b: 3, last: missing }, { only: missing }]
+		expect(stringify({ mixed })).toBe('mixed = [ 1, { a = 2, b = 3 }, {} ]\n')
+	}
+})
+
 it('rejects null and undefined in arrays', () => {
 	expect(() => stringify({ a: [1, null, 2] })).toThrow(TypeError)
 	expect(() => stringify({ a: [1, void 0, 2] })).toThrow(TypeError)
